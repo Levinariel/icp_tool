@@ -5,6 +5,7 @@
 **Inputs the skill substitutes in:**
 - `{{SNAPSHOT}}` — Step 0 output (always prepended)
 - `{{COMPANY_NAME}}`
+- `{{WEB_RESEARCH}}` — live search results from Phase 1.5 (competitor pages, market data, industry reports)
 
 **Output target:** `.tmp/step-1-output.md`
 
@@ -13,6 +14,11 @@
 ## PROMPT (substitute variables, then send to Claude)
 
 {{SNAPSHOT}}
+
+---
+
+**Live web research (competitor pages, market sizing, industry reports — fetched before this step):**
+{{WEB_RESEARCH}}
 
 ---
 

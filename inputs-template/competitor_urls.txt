@@ -1,0 +1,16 @@
+# Competitor and market research URLs
+# One URL per line. Lines starting with # are ignored.
+#
+# These pages get fetched before the research prompts run and feed directly
+# into the market analysis (Step 1) and TAM mapping (Step 2).
+#
+# What to add here:
+#   - Homepage of each direct competitor (3–5 is plenty)
+#   - Your G2 or Capterra category page
+#   - A relevant industry analyst or association page
+#   - Any market report or industry overview page that's publicly accessible
+#
+# Example:
+#   https://www.competitor-a.com
+#   https://www.competitor-b.com/product
+#   https://www.g2.com/categories/your-category

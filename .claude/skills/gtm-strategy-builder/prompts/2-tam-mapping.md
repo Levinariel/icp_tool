@@ -6,6 +6,7 @@
 - `{{SNAPSHOT}}` — Step 0 output
 - `{{COMPANY_NAME}}`
 - `{{STEP_1_OUTPUT}}` — full Step 1 market research
+- `{{WEB_RESEARCH}}` — live search results from Phase 1.5 (market sizing, segment data, analyst reports)
 
 **Output target:** `.tmp/step-2-output.md`
 
@@ -14,6 +15,11 @@
 ## PROMPT (substitute variables, then send to Claude)
 
 {{SNAPSHOT}}
+
+---
+
+**Live web research (market sizing, segment data, analyst reports — fetched before this step):**
+{{WEB_RESEARCH}}
 
 ---
 

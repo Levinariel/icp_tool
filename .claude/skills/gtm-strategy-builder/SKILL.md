@@ -45,7 +45,7 @@ For each URL in `inputs/company_url.txt`:
 2. Save result to `.tmp/fetched-{n}.md` with the source URL as the first line.
 3. If the fetch errors OR the result is < 500 chars OR the result is dominated by "JavaScript required" / "Enable cookies" boilerplate, mark this URL as **failed**.
 
-After all fetches:
+After all company URL fetches:
 
 - If any URLs failed AND `inputs/company_snapshot.md` is empty (or only contains the template placeholders), **STOP cleanly**:
   ```
@@ -58,6 +58,14 @@ After all fetches:
   /gtm-strategy-builder.
   ```
 - If all fetches succeeded OR snapshot has content, concatenate everything into `.tmp/fetched-pages.md` (fetched content + snapshot content).
+
+**Then fetch competitor and market research URLs:**
+
+1. Check if `inputs/competitor_urls.txt` exists and has non-comment lines. If empty or missing, skip this step and set `{{WEB_RESEARCH}}` to an empty string.
+2. For each non-comment URL in `inputs/competitor_urls.txt`, run `WebFetch(url)` with prompt: "Extract the full text content of this page. Include product descriptions, pricing, customer segments, key features, and any market or industry data. Skip navigation and footer."
+3. Save all results concatenated to `.tmp/web-research.md`, with each block prefixed by its source URL.
+4. Failed fetches: log the URL as failed but continue — do not stop the run.
+5. Set `{{WEB_RESEARCH}}` = contents of `.tmp/web-research.md` (or empty string if file was not created).
 
 ---
 
@@ -78,6 +86,7 @@ For each step 0 through 7:
    - `{{TARGET_INDUSTRY}}` — extract the top-ranked segment label from Step 2's output
    - `{{TARGET_REGION}}` — pull from `inputs/company_info.md` "Geographic focus" field; default to "Global"
    - `{{TOP_PERSONAS}}` — extract the "3 personas to build messaging for first" section from Step 3's output
+   - `{{WEB_RESEARCH}}` — contents of `.tmp/web-research.md` (from Phase 1.5); empty string if file does not exist
 
 4. **Save the substituted prompt** to `.tmp/step-{N}-prompt.md`. This is what feeds PDF #1.
 
