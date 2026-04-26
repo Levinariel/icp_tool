@@ -1,0 +1,2 @@
+# Drop your existing sales assets in this folder — decks, one-pagers, case studies, sales collateral.
+# The skill reads filenames and references them. Full file parsing is outside this skill's scope.
